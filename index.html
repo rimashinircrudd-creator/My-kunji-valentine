@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kunjii Sayang 💕</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffd6e8, #ff9ebc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    color: #ff3f7f;
+    font-size: 2.6rem;
+    margin-bottom: 30px;
+  }
+
+  .btns {
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    font-size: 1.2rem;
+    padding: 14px 32px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: absolute;
+  }
+
+  #yes {
+    background: #ff3f7f;
+    color: white;
+    left: 0;
+    right: 0;
+    margin: auto;
+    box-shadow: 0 10px 20px rgba(255,63,127,0.4);
+  }
+
+  #yes:hover {
+    transform: scale(1.15);
+  }
+
+  #no {
+    background: white;
+    color: #ff3f7f;
+    border: 2px solid #ff3f7f;
+    top: 60px;
+    left: 180px;
+  }
+
+  .floating {
+    position: absolute;
+    animation: floatUp 6s linear infinite;
+    font-size: 20px;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Kunjii sayang,<br>will you be my Valentine? 💘</h1>
+
+  <div class="btns">
+    <button id="yes">YES 💕</button>
+    <button id="no">NO 😒</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+
+  noBtn.addEventListener("mouseenter", () => {
+    const x = Math.random() * 220;
+    const y = Math.random() * 80;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        background:linear-gradient(135deg,#ff3f7f,#ff9ebc);
+        color:white;
+        text-align:center;">
+        <h1 style="font-size:3rem;">YAY Kunjii 😘💖</h1>
+        <p style="font-size:1.5rem;">You’re officially my Valentine 💕</p>
+      </div>
+    `;
+  });
+
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "floating";
+    el.textContent = ["💖","💘","✨","💗"][Math.floor(Math.random()*4)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.bottom = "-20px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }, 300);
+</script>
+
+</body>
+</html>
